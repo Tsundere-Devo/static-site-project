@@ -1,6 +1,7 @@
 from textnode import TextNode, TextType
 import os, shutil
 from gencontent import extract_title, generate_page, generate_pages_recursive
+import sys
 
 
 def copy(source, destination):
@@ -17,11 +18,18 @@ def copy(source, destination):
 
 
 def main():
-    if os.path.exists("public"):
-        shutil.rmtree("public")
-    os.mkdir("public")
-    copy("static", "public")
-    generate_pages_recursive("content", "template.html", "public")
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
+    else:
+        basepath = "/"
+    
+    if os.path.exists("docs"):
+        shutil.rmtree("docs")
+    os.mkdir("docs")
+    copy("static", "docs")
+    generate_pages_recursive("content", "template.html", "docs", basepath)
+
+
 
 
 
